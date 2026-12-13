@@ -1,0 +1,33 @@
+{
+    // Konfigurasi Run & Debug Antigravity IDE / VS Code
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Buka SantriLink (Laragon)",
+            "url": "http://localhost/Santrilink/",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "Launch Built-in PHP Server",
+            "type": "php",
+            "request": "launch",
+            "runtimeExecutable": "C:\\laragon\\bin\\php\\php-8.3.36-Win32-vs16-x64\\php.exe",
+            "runtimeArgs": [
+                "-dxdebug.mode=debug",
+                "-dxdebug.start_with_request=yes",
+                "-S",
+                "localhost:0"
+            ],
+            "program": "",
+            "cwd": "${workspaceFolder}",
+            "port": 9003,
+            "serverReadyAction": {
+                "pattern": "Development Server \\(http://localhost:([0-9]+)\\) started",
+                "uriFormat": "http://localhost:%s",
+                "action": "openExternally"
+            }
+        }
+    ]
+}

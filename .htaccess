@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine On
+
+# Redirect /index.php ke /
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.php\ HTTP/
+RewriteRule ^index\.php$ http://%{HTTP_HOST}/ [R=301,L]
+
+# BLOKIR AKSES KE FILE SENSITIF (.sql, .env, .ini, .json, dll)
+<FilesMatch "\.(sql|env|ini|log|bak|md|git|json)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

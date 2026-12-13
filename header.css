@@ -1,0 +1,61 @@
+/* Header.css - additional header styles that work together with style.css */
+
+/* Santri specific header adjustments */
+.santri-header .top-nav {
+  background:
+    linear-gradient(rgba(27, 75, 57, 0.85), rgba(46, 107, 86, 0.85)),
+    url("../assets/background.jpg") !important;
+  background-position: center 20% !important;
+  background-size: cover !important;
+}
+
+/* ─── Ensure profile dropdown appears on top ─── */
+#profileDropdown { z-index: 2500; }
+#notifDropdown { z-index: 2400; }
+
+/* ─── Profile Info Text in Nav ─── */
+.nav-profile-text {
+  text-align: right;
+  color: white;
+}
+.nav-profile-text .name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.nav-profile-text .role {
+  font-size: 0.65rem;
+  opacity: 0.8;
+}
+
+/* ─── Notif icon wrapper ─── */
+.notif-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Mobile Overrides */
+@media (max-width: 768px) {
+  /* Fix notif dropdown position */
+  #notifDropdown {
+    right: -20px;
+    width: 260px;
+  }
+
+  /* Mobile nav drawer overrides */
+  .mobile-nav-drawer {
+    box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+  }
+
+  /* Notif item */
+  .notif-item { padding: 0.75rem; }
+  .notif-title { font-size: 0.82rem; }
+  .notif-desc { font-size: 0.72rem; }
+}
+
+@media (max-width: 480px) {
+  #notifDropdown {
+    width: 220px;
+    right: -10px;
+  }
+}
